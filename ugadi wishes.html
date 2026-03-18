@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ugadi · email login · wishes for you</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=NTR&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ugadi wishes.css">
+  </head>
+<body>
+  <!-- LOGIN OVERLAY - REQUIRES EMAIL -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-modal">
+      <i class="fas fa-om om-icon"></i>
+      <h2>ఉగాది</h2>
+      <p>Login with email to receive wishes</p>
+      
+      <div class="email-input-group">
+        <label><i class="fas fa-envelope"></i> Email address</label>
+        <div class="email-field">
+          <i class="fas fa-user-circle"></i>
+          <input type="email" id="emailInput" placeholder="yourname@email.com" value="">
+        </div>
+        <div class="email-hint" id="emailHint">
+          <i class="fas fa-info-circle"></i> enter your email to continue
+        </div>
+      </div>
+
+      <button class="login-submit-btn" id="emailLoginBtn" disabled>
+        <i class="fas fa-sign-in-alt"></i> login & continue
+      </button>
+      
+      <div style="margin-top: 1.5rem; font-size: 0.8rem; color: #8b6944;">
+        <i class="fas fa-lock"></i> your name will be taken from email
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN UGADI PORTAL (HIDDEN UNTIL EMAIL LOGIN) -->
+  <div class="ugadi-portal" id="ugadiPortal">
+    <!-- SIX ITEMS VISUAL SECTION -->
+    <div class="six-items-showcase">
+      <div class="showcase-title">
+        <h2><i class="fas fa-om"></i> ఉగాది పండుగ · six sacred items</h2>
+        <span class="lang-badge"><i class="fas fa-language"></i> తెలుగు + English</span>
+      </div>
+
+      <div class="items-grid">
+        <div class="item-card" id="item1">
+          <i class="fas fa-leaf" style="color: #3b7a3b;"></i>
+          <div class="item-name">వేప · Neem</div>
+          <div class="item-sanskrit">Azadirachta indica</div>
+        </div>
+        <div class="item-card" id="item2">
+          <i class="fas fa-cube" style="color: #b9571f;"></i>
+          <div class="item-name">బెల్లం · Jaggery</div>
+          <div class="item-sanskrit">guda</div>
+        </div>
+        <div class="item-card" id="item3">
+          <i class="fas fa-seedling" style="color: #7e9b31;"></i>
+          <div class="item-name">మామిడి · Mango</div>
+          <div class="item-sanskrit">आम्रम्</div>
+        </div>
+        <div class="item-card" id="item4">
+          <i class="fas fa-lemon"></i>
+          <div class="item-name">చింత · Tamarind</div>
+          <div class="item-sanskrit">चिञ्चा</div>
+        </div>
+        <div class="item-card" id="item5">
+          <i class="fas fa-pepper-hot"></i>
+          <div class="item-name">మిరప · Chilli</div>
+          <div class="item-sanskrit">मरीचम्</div>
+        </div>
+        <div class="item-card" id="item6">
+          <i class="fas fa-cube"></i>
+          <div class="item-name">ఉప్పు · Salt</div>
+          <div class="item-sanskrit">लवणम्</div>
+        </div>
+      </div>
+
+      <div class="telugu-note" id="culturalNote">
+        <i class="fas fa-hand-sparkles"></i> షడ్రుచులు · six tastes of life (click for meaning)
+      </div>
+    </div>
+
+    <!-- MESSAGING SECTION - ONLY USER NAME -->
+    <div class="interactive-panel">
+      <!-- Email welcome (shows after login) -->
+      <div class="welcome-email" id="welcomeEmail">
+        <i class="fas fa-envelope-open-text"></i> logged in as: <span id="userEmailDisplay"></span>
+      </div>
+
+      <!-- Single input for name (auto-filled from email, but editable) -->
+      <div class="name-input-area">
+        <label><i class="fas fa-user-circle"></i> Your name (can edit)</label>
+        <div class="field-with-icon">
+          <i class="fas fa-smile"></i>
+          <input type="text" id="userNameInput" placeholder="your name" value="">
+        </div>
+      </div>
+
+      <button class="preview-btn" id="previewWishBtn"><i class="fas fa-eye"></i> show my ugadi wishes</button>
+
+      <!-- Wish Cards Container - Initially Hidden -->
+      <div id="wishCardsContainer" style="display: none;">
+        <div class="wish-container">
+          <!-- Telugu Wish Card -->
+          <div class="wish-card telugu">
+            <div class="language-label"><i class="fas fa-om"></i> తెలుగు</div>
+            <div class="wish-text" id="teluguWishText">
+              ఉగాది శుభాకాంక్షలు <span class="highlight-name" id="teluguNameSpan"></span>! 
+              <div style="font-size: 1.2rem; margin-top: 0.8rem;">షడ్రుచుల సంబరం మీకు సంతోషాలను తెచ్చును.</div>
+            </div>
+          </div>
+          
+          <!-- English Wish Card -->
+          <div class="wish-card english">
+            <div class="language-label"><i class="fas fa-globe"></i> English</div>
+            <div class="wish-text english" id="englishWishText">
+              Happy Ugadi <span class="highlight-name" id="englishNameSpan"></span>! 
+              <div style="font-size: 1rem; margin-top: 0.8rem;">May the six tastes (Shadruchulu) bring balance and joy.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Share and Send buttons -->
+        <div class="share-mini" id="shareButtons">
+          <div class="share-circle" id="shareFb"><i class="fab fa-facebook-f"></i></div>
+          <div class="share-circle" id="shareWa"><i class="fab fa-whatsapp"></i></div>
+          <div class="share-circle" id="shareCopy"><i class="fas fa-copy"></i></div>
+        </div>
+
+        <button class="send-button" id="sendWishBtn"><i class="fas fa-paper-plane"></i> send wish to myself</button>
+      </div>
+    </div>
+  </div>
+  <script src="ugadi wishes.js"></script>
+</body>
+</html>
